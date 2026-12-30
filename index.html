@@ -187,7 +187,35 @@ textarea.ls-in{min-height:84px}
   <div id="pstat" class="card hide"></div><div id="pach" class="card hide"></div><div id="menu" class="card"><p class="tr" style="margin-top:0">Etkinlik seç</p><button class="btn" id="m1">🧩 Cümle Kurma</button><button class="btn" id="m2">❓ Düz Soru</button><details id="about" style="margin-top:12px"><summary style="cursor:pointer;padding:8px 0">ℹ️ Uygulama Hakkında</summary><p style="margin-top:8px"><b>ALP English Master</b>, İngilizce gramerini ve özellikle 12 zamanı (tense) öğrenmene yardımcı olmak için hazırlanmış bir öğrenme uygulamasıdır.</p><p>Formüller bölümünde konuları inceleyebilir; cümle kurma, soru çözme, eşleştirme ve dinleme etkinlikleriyle pratik yapabilirsin. Özel sınav ile çalışacağın zamanları kendin seçebilir, video derslerden de yararlanabilirsin.</p><p>Amacımız, İngilizce çalışmayı sade, anlaşılır ve her yerden erişilebilir hale getirmek. İyi çalışmalar!</p><p style="margin-top:8px"><b>Puan kuralları</b><br>Soru, cümle kurma ve dinleme: ilk denemede doğru +2, yanlış -2. Sonradan cevaba bakmadan (tek şık kalmadan) bulursan +1, cevabı gösterdiysen +0.<br>Eşleştirme: her çift için doğru +1, yanlış -1. Detaylı Anlatım açılan tur sayılmaz.</p><h2 style="font-size:1rem;margin:16px 0 6px">12 Tense Pratik ve Tekrar</h2><p style="margin:0;color:var(--mu)">Present Simple pratik, Present Continuous pratik, Present Perfect pratik, Present Perfect Continuous pratik, Past Simple pratik, Past Continuous pratik, Past Perfect pratik, Past Perfect Continuous pratik, Future Simple pratik, Future Continuous pratik, Future Perfect pratik, Future Perfect Continuous pratik: quiz ve tekrar ile çalış.</p></details></div>
   <div id="vd" class="card hide"><p class="tr" style="margin-top:0">Video dersler (12 zamandan şimdilik 4’ü)</p>
 <div style="display:flex;gap:8px;flex-wrap:wrap" id="vdsec"><button type="button" class="chip" data-v="pr">Present Simple</button><button type="button" class="chip" data-v="pp">Present Perfect</button><button type="button" class="chip" data-v="ps">Past Simple</button><button type="button" class="chip" data-v="pf">Past Perfect</button></div>
-<video id="vdv" controls controlsList="nodownload noremoteplayback" disablepictureinpicture oncontextmenu="return false" playsinline preload="none" style="width:100%;border-radius:12px;background:#000;margin-top:12px;aspect-ratio:16/9" poster="present-perfect.jpg" src="present-perfect.mp4"></video>
+<style>
+#vdbox{overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#vdbox video{display:block;border-radius:0!important;cursor:pointer}
+#vdbar{display:flex;gap:6px;align-items:center;padding:6px 10px;color:#fff;background:#111827;font:600 12px system-ui,sans-serif}
+#vdbar button{all:unset;box-sizing:border-box;min-width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:20px;cursor:pointer}
+#vdbar button:active{background:rgba(255,255,255,.16)}
+#vdbar button:focus-visible{outline:2px solid #60a5fa}
+#vdbar #vdp{background:#2563eb}
+#vdbar #vdr{font-weight:700}
+#vds{flex:1;min-width:0;height:4px;margin:0;padding:0;border:0;accent-color:#3b82f6;background:transparent}
+#vdt{font-variant-numeric:tabular-nums;opacity:.8}
+#vdbox:fullscreen{display:flex;flex-direction:column;justify-content:center;border-radius:0}
+#vdbox:fullscreen video{flex:1;min-height:0}
+</style>
+<div id="vdbox" style="margin-top:12px;background:#000;border-radius:12px"><video id="vdv" controlsList="nodownload noremoteplayback" disablepictureinpicture oncontextmenu="return false" playsinline preload="none" style="width:100%;border-radius:12px;background:#000;aspect-ratio:16/9" poster="present-perfect.jpg" src="present-perfect.mp4"></video><div id="vdbar">
+<button type="button" id="vdp">▶</button>
+<input type="range" id="vds" min="0" max="1000" value="0" aria-label="İlerleme">
+<span id="vdt">0:00</span>
+<button type="button" id="vdr">1x</button>
+<button type="button" id="vdf" aria-label="Tam ekran">⛶</button>
+</div></div>
+<script>(function(){var g=function(i){return document.getElementById(i)},v=g("vdv"),p=g("vdp"),s=g("vds"),r=[1,1.25,1.5,0.75],n=0;
+function t(){v.paused?v.play():v.pause()}p.onclick=t;v.onclick=t;
+v.addEventListener("play",function(){p.textContent="❚❚\uFE0E"});v.addEventListener("pause",function(){p.textContent="▶"});
+v.addEventListener("timeupdate",function(){var c=Math.floor(v.currentTime);s.value=v.duration?v.currentTime/v.duration*1000:0;g("vdt").textContent=Math.floor(c/60)+":"+("0"+c%60).slice(-2)});
+s.oninput=function(){if(v.duration)v.currentTime=s.value/1000*v.duration};
+v.addEventListener("loadstart",function(){v.playbackRate=r[n];s.value=0});
+g("vdr").onclick=function(){n=(n+1)%r.length;v.playbackRate=r[n];this.textContent=r[n]+"x"};
+g("vdf").onclick=function(){document.fullscreenElement?document.exitFullscreen():g("vdbox").requestFullscreen&&g("vdbox").requestFullscreen()}})();</script>
 <p style="margin:12px 0 6px">Altyazı</p><div id="vdcc" style="display:flex;gap:8px">
 <button type="button" class="chip" data-l="">Kapalı</button><button type="button" class="chip" data-l="tr">Türkçe</button><button type="button" class="chip" data-l="en">English</button></div></div>
   <div id="ls" class="hide"><div id="lsroot"></div></div>
